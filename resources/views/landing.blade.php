@@ -1,6 +1,6 @@
 @php
-    $contactEmail = 'halo@technorid.id';
-    $whatsappNumber = null; // contoh: '6281234567890'
+    $contactEmail = config('technorid.contact.email');
+    $whatsappNumber = config('technorid.contact.whatsapp');
 
     $navLinks = [
         '#layanan' => 'Layanan',
@@ -112,18 +112,115 @@
 
     $checkIcon = '<path d="M4 10.5l4 4 8-9" />';
     $arrowIcon = '<path d="M4 10h12M11 5l5 5-5 5" />';
+
+    $seo = [
+        'title' => 'Technorid | Jasa Pembuatan Aplikasi Web, Mobile & AI',
+        'description' => 'Technorid adalah software house di Indonesia untuk jasa pembuatan aplikasi web, aplikasi mobile Android & iOS, dan model AI. Konsultasi awal gratis.',
+        'url' => route('home'),
+        'image' => asset('img/og-image.jpg'),
+        'imageAlt' => 'Technorid, jasa pembuatan aplikasi web, mobile & AI',
+    ];
+
+    $structuredData = [
+        '@context' => 'https://schema.org',
+        '@graph' => [
+            [
+                '@type' => 'Organization',
+                '@id' => $seo['url'].'#organization',
+                'name' => 'Technorid',
+                'url' => $seo['url'],
+                'logo' => asset('img/icon-512.png'),
+                'image' => $seo['image'],
+                'description' => $seo['description'],
+                'email' => $contactEmail,
+                'areaServed' => ['@type' => 'Country', 'name' => 'Indonesia'],
+                'knowsAbout' => ['Pembuatan aplikasi web', 'Pembuatan aplikasi mobile', 'Machine learning', 'Artificial intelligence'],
+                'contactPoint' => array_filter([
+                    '@type' => 'ContactPoint',
+                    'contactType' => 'sales',
+                    'email' => $contactEmail,
+                    'telephone' => $whatsappNumber ? '+'.$whatsappNumber : null,
+                    'availableLanguage' => ['Indonesian', 'English'],
+                ]),
+                'makesOffer' => array_map(fn (array $service) => [
+                    '@type' => 'Offer',
+                    'itemOffered' => [
+                        '@type' => 'Service',
+                        'name' => 'Jasa pembuatan '.strtolower($service['title']),
+                        'description' => $service['lead'],
+                        'serviceType' => $service['title'],
+                        'areaServed' => 'ID',
+                    ],
+                ], $services),
+            ],
+            [
+                '@type' => 'WebSite',
+                '@id' => $seo['url'].'#website',
+                'url' => $seo['url'],
+                'name' => 'Technorid',
+                'inLanguage' => 'id-ID',
+                'publisher' => ['@id' => $seo['url'].'#organization'],
+            ],
+            [
+                '@type' => 'WebPage',
+                '@id' => $seo['url'].'#webpage',
+                'url' => $seo['url'],
+                'name' => $seo['title'],
+                'description' => $seo['description'],
+                'inLanguage' => 'id-ID',
+                'isPartOf' => ['@id' => $seo['url'].'#website'],
+                'about' => ['@id' => $seo['url'].'#organization'],
+                'primaryImageOfPage' => $seo['image'],
+            ],
+            [
+                '@type' => 'FAQPage',
+                '@id' => $seo['url'].'#faq',
+                'mainEntity' => array_map(fn (array $faq) => [
+                    '@type' => 'Question',
+                    'name' => $faq['q'],
+                    'acceptedAnswer' => ['@type' => 'Answer', 'text' => $faq['a']],
+                ], $faqs),
+            ],
+        ],
+    ];
 @endphp
 <!DOCTYPE html>
 <html lang="id">
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="description" content="Technorid adalah software house yang membangun aplikasi web, aplikasi mobile, dan model AI untuk bisnis di Indonesia.">
         <meta name="theme-color" content="#0a131f">
 
-        <title>Technorid | Software House untuk Aplikasi Web, Mobile & AI</title>
+        <title>{{ $seo['title'] }}</title>
+        <meta name="description" content="{{ $seo['description'] }}">
+        <meta name="robots" content="{{ app()->isProduction() ? 'index, follow, max-image-preview:large, max-snippet:-1' : 'noindex, nofollow' }}">
+        <link rel="canonical" href="{{ $seo['url'] }}">
 
-        <link rel="icon" type="image/png" href="{{ asset('img/logo_technorid.png') }}">
+        {{-- Open Graph & Twitter --}}
+        <meta property="og:type" content="website">
+        <meta property="og:locale" content="id_ID">
+        <meta property="og:site_name" content="Technorid">
+        <meta property="og:title" content="{{ $seo['title'] }}">
+        <meta property="og:description" content="{{ $seo['description'] }}">
+        <meta property="og:url" content="{{ $seo['url'] }}">
+        <meta property="og:image" content="{{ $seo['image'] }}">
+        <meta property="og:image:type" content="image/jpeg">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:image:alt" content="{{ $seo['imageAlt'] }}">
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:title" content="{{ $seo['title'] }}">
+        <meta name="twitter:description" content="{{ $seo['description'] }}">
+        <meta name="twitter:image" content="{{ $seo['image'] }}">
+        <meta name="twitter:image:alt" content="{{ $seo['imageAlt'] }}">
+
+        {{-- Ikon --}}
+        <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
+        <link rel="icon" type="image/png" sizes="192x192" href="{{ asset('img/icon-192.png') }}">
+        <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}">
+        <link rel="manifest" href="{{ asset('site.webmanifest') }}">
+
+        <script type="application/ld+json">{!! json_encode($structuredData, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>
 
         {{-- Animasi reveal hanya aktif kalau app.js benar-benar jalan; kalau gagal dimuat, konten tetap tampil --}}
         <script>
@@ -144,7 +241,7 @@
             <nav data-site-nav class="mx-auto flex max-w-6xl items-center justify-between gap-4 rounded-full border border-white/10 bg-ink/55 py-2 pr-2 pl-2.5 backdrop-blur-xl transition-all duration-300 data-scrolled:bg-ink/85 data-scrolled:shadow-xl data-scrolled:shadow-ink/20">
                 <a href="#" class="flex items-center gap-2.5" aria-label="Technorid, kembali ke atas">
                     <span class="size-9 overflow-hidden rounded-full bg-white">
-                        <img src="{{ asset('img/logo_technorid.png') }}" alt="" class="size-full scale-[1.35] object-cover">
+                        <img src="{{ asset('img/logo-mark.png') }}" alt="" width="128" height="128" class="size-full object-contain">
                     </span>
                     <span class="font-display text-[17px] font-extrabold tracking-tight text-white">Technorid</span>
                 </a>
@@ -193,7 +290,7 @@
                         </h1>
 
                         <p data-reveal style="--reveal-delay: 1" class="mt-6 max-w-xl text-lg leading-relaxed text-pretty text-white/65">
-                            Technorid merancang dan membangun aplikasi web, aplikasi mobile, dan model AI untuk perusahaan yang ingin prosesnya lebih cepat dan datanya lebih berguna.
+                            Technorid adalah software house di Indonesia yang merancang dan membangun aplikasi web, aplikasi mobile, dan model AI untuk perusahaan yang ingin prosesnya lebih cepat dan datanya lebih berguna.
                         </p>
 
                         <div data-reveal style="--reveal-delay: 2" class="mt-9 flex flex-wrap items-center gap-3">
@@ -715,7 +812,7 @@
                     <div>
                         <a href="#" class="flex items-center gap-3">
                             <span class="size-10 overflow-hidden rounded-full bg-white ring-1 ring-line">
-                                <img src="{{ asset('img/logo_technorid.png') }}" alt="" class="size-full scale-[1.35] object-cover">
+                                <img src="{{ asset('img/logo-mark.png') }}" alt="" width="128" height="128" class="size-full object-contain">
                             </span>
                             <span class="font-display text-lg font-extrabold tracking-tight">Technorid</span>
                         </a>
