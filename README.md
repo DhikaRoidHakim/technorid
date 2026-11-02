@@ -1,58 +1,117 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
-
 <p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
+    <img src="public/img/logo_technorid.png" width="220" alt="Logo Technorid">
 </p>
 
-## About Laravel
+# Technorid
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Landing page untuk **Technorid**, software house yang membangun aplikasi web, aplikasi mobile, dan model AI.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Halaman ini berisi profil layanan, proses kerja, model kerja sama, teknologi yang dipakai, FAQ, dan ajakan untuk konsultasi.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Teknologi
 
-## Learning Laravel
+| Bagian | Versi |
+|---|---|
+| PHP | 8.3 |
+| Laravel | 13 |
+| Tailwind CSS | 4 (konfigurasi lewat `@theme` di CSS, tanpa `tailwind.config.js`) |
+| Vite | 8, lewat `laravel-vite-plugin` |
+| Pest | 4 |
+| Font | Plus Jakarta Sans (judul) dan Instrument Sans (teks), dari Bunny Fonts |
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+Tidak ada framework JavaScript. Interaksi halaman ditulis dengan JavaScript biasa di `resources/js/app.js`.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Menjalankan secara lokal
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+Yang perlu terpasang: PHP 8.3, Composer, dan Node.js. Proyek ini disiapkan untuk [Laravel Herd](https://herd.laravel.com), jadi halaman bisa dibuka di `https://technorid.test`.
 
-## Agentic Development
+1. Instal dependensi, siapkan `.env`, migrasi database, lalu build aset:
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+    ```bash
+    composer run setup
+    ```
 
-```bash
-composer require laravel/boost --dev
+2. Jalankan server pengembangan:
 
-php artisan boost:install
+    ```bash
+    composer run dev
+    ```
+
+    Kalau hanya butuh Vite (misalnya karena web server sudah dijalankan Herd):
+
+    ```bash
+    npm run dev
+    ```
+
+3. Build aset untuk production:
+
+    ```bash
+    npm run build
+    ```
+
+> Kalau halaman tampil tanpa gaya, pastikan `npm run dev` sedang berjalan, atau hapus file `public/hot` lalu jalankan `npm run build`.
+
+## Struktur file
+
+```
+public/img/logo_technorid.png      Logo (juga dipakai sebagai favicon)
+resources/views/landing.blade.php  Seluruh halaman landing beserta kontennya
+resources/css/app.css              Token warna, font, dan utility kustom (grid, noise, spotlight, animasi)
+resources/js/app.js                Menu mobile, menu aktif, progress bar, animasi scroll, tab layanan
+routes/web.php                     Route `/` (nama route: `home`)
+vite.config.js                     Entry Vite dan daftar font
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+## Mengubah konten
 
-## Contributing
+Semua teks di halaman diambil dari array di blok `@php` bagian atas `resources/views/landing.blade.php`, jadi konten bisa diubah tanpa menyentuh markup.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+| Variabel | Isi |
+|---|---|
+| `$contactEmail` | Alamat email untuk tombol kontak |
+| `$whatsappNumber` | Nomor WhatsApp dalam format internasional tanpa `+`, misalnya `6281234567890`. Tombol WhatsApp baru muncul kalau nilainya diisi |
+| `$navLinks` | Menu navigasi dan anchor section |
+| `$highlights` | Empat keunggulan di bawah hero |
+| `$services` | Layanan Web, Mobile, dan AI (isi tab layanan) |
+| `$problems` | Kartu "Masalah yang sering kami temui" |
+| `$steps` | Tahapan proses kerja |
+| `$engagements` | Model kerja sama. `featured => true` menandai kartu yang disorot |
+| `$stack` | Daftar teknologi per kategori, juga dipakai untuk teks berjalan di bawah hero |
+| `$principles` | Komitmen kami |
+| `$faqs` | Pertanyaan dan jawaban FAQ |
 
-## Code of Conduct
+Info singkat di hero (konsultasi awal, respon pertama, versi pertama) ditulis langsung di markup section Hero.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+> **Sebelum rilis:** ganti `$contactEmail` dengan alamat yang aktif, isi `$whatsappNumber` kalau dipakai, dan pastikan klaim seperti waktu respon dan durasi proyek sesuai kenyataan.
 
-## Security Vulnerabilities
+## Warna dan tema
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Warna diambil dari logo dan didefinisikan sebagai token di `resources/css/app.css`. Token ini otomatis bisa dipakai sebagai kelas Tailwind, misalnya `bg-ink`, `text-teal-bright`, atau `border-line`.
 
-## License
+| Token | Nilai | Dipakai untuk |
+|---|---|---|
+| `ink` | `#0a131f` | Latar section gelap dan teks utama |
+| `navy` | `#0f1d2e` | Kartu di atas latar gelap |
+| `teal` | `#2e7c83` | Aksen di latar terang |
+| `teal-bright` | `#5cc8c0` | Tombol utama dan aksen di latar gelap |
+| `mist` | `#f4f6f8` | Latar section terang |
+| `line` | `#e3e8ed` | Garis dan border |
+| `muted` | `#5b6b7c` | Teks sekunder |
+| `amber` | `#f2b84b` | Aksen kecil (status, grafik) |
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## Aksesibilitas
+
+- Tautan "Lewati ke konten" untuk pengguna keyboard.
+- Tab layanan memakai `role="tab"` dan bisa dipindah dengan tombol panah.
+- Semua animasi dimatikan kalau pengguna memilih *prefers-reduced-motion*.
+- Kalau `app.js` gagal dimuat, animasi reveal dibatalkan setelah 3 detik sehingga konten tetap tampil.
+
+## Testing dan format kode
+
+```bash
+php artisan test --compact
+```
+
+```bash
+vendor/bin/pint --format agent
+```

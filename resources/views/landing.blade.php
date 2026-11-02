@@ -121,7 +121,7 @@
         <meta name="description" content="Technorid adalah software house yang membangun aplikasi web, aplikasi mobile, dan model AI untuk bisnis di Indonesia.">
         <meta name="theme-color" content="#0a131f">
 
-        <title>Technorid — Software House untuk Aplikasi Web, Mobile & AI</title>
+        <title>Technorid | Software House untuk Aplikasi Web, Mobile & AI</title>
 
         <link rel="icon" type="image/png" href="{{ asset('img/logo_technorid.png') }}">
 
