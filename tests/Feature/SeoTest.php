@@ -50,11 +50,17 @@ test('structured data describes the organization, services and faq', function ()
 });
 
 test('sitemap lists the landing page', function () {
-    $this->get(route('sitemap'))
+    $response = $this->get(route('sitemap'))
         ->assertOk()
         ->assertHeader('Content-Type', 'application/xml; charset=UTF-8')
         ->assertSee('<loc>'.route('home').'</loc>', false);
+
+    expect($response->getContent())->toStartWith('<?xml version="1.0" encoding="UTF-8"?>'.PHP_EOL.'<urlset');
 });
+
+test('seo templates contain no short php open tags', function (string $view) {
+    expect(file_get_contents(resource_path("views/seo/{$view}.blade.php")))->not->toContain('<?');
+})->with(['sitemap', 'robots']);
 
 test('robots.txt allows crawling only in production and points to the sitemap', function (string $environment, string $rule) {
     app()->detectEnvironment(fn () => $environment);
