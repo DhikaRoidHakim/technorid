@@ -105,6 +105,34 @@
     animation: float-y 7s ease-in-out infinite;
 }
 
+/* Garis grafik tergambar dari kiri ke kanan; butuh pathLength="1" pada <path> */
+@utility animate-draw {
+    stroke-dasharray: 1;
+    animation: draw 1.8s var(--ease-out-soft) both;
+}
+
+/* Notifikasi muncul dengan sedikit pantulan */
+@utility animate-pop {
+    animation: pop 600ms var(--ease-out-soft) both;
+}
+
+@keyframes draw {
+    from {
+        stroke-dashoffset: 1;
+    }
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+@keyframes pop {
+    from {
+        opacity: 0;
+        scale: 0.9;
+        translate: 0 10px;
+    }
+}
+
 @keyframes shine {
     to {
         background-position: -220% center;

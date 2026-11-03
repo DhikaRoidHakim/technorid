@@ -283,7 +283,7 @@
                 <div class="absolute top-[-160px] right-[-200px] h-[620px] w-[760px] rounded-full bg-teal/30 blur-[140px]" aria-hidden="true"></div>
                 <div class="bg-noise absolute inset-0 opacity-[0.04] mix-blend-overlay" aria-hidden="true"></div>
 
-                <div class="relative mx-auto grid max-w-6xl items-center gap-16 px-4 pt-32 pb-28 sm:px-6 lg:grid-cols-[1fr_1.05fr] lg:gap-12 lg:pt-40 lg:pb-36">
+                <div class="relative mx-auto grid max-w-6xl items-center gap-16 px-4 pt-32 pb-28 sm:px-6 sm:pb-48 lg:grid-cols-[1fr_1.05fr] lg:gap-12 lg:pt-40 lg:pb-52">
                     <div>
                         <h1 data-reveal class="font-display text-[2.6rem] leading-[1.05] font-extrabold text-pretty sm:text-6xl lg:text-[3.2rem] xl:text-[3.6rem]">
                             Software yang dibangun untuk <span class="text-teal-bright">dipakai setiap hari</span>, bukan sekadar dipamerkan.
@@ -315,104 +315,7 @@
                         </dl>
                     </div>
 
-                    {{-- Ilustrasi produk --}}
-                    <div data-reveal style="--reveal-delay: 2" class="relative mx-auto w-full max-w-xl lg:max-w-none" aria-hidden="true">
-                        <div class="relative overflow-hidden rounded-2xl border border-white/10 bg-navy/90 shadow-2xl shadow-black/50">
-                            <div class="flex items-center gap-2 border-b border-white/10 px-4 py-3">
-                                <span class="size-2.5 rounded-full bg-[#ff6b5f]/80"></span>
-                                <span class="size-2.5 rounded-full bg-[#f6c343]/80"></span>
-                                <span class="size-2.5 rounded-full bg-[#34c759]/80"></span>
-                                <span class="mx-auto flex h-6 w-full max-w-60 items-center justify-center gap-1.5 rounded-md bg-white/5 text-[11px] text-white/40">
-                                    <svg viewBox="0 0 20 20" class="size-3" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="9" width="10" height="8" rx="1.5" /><path d="M7 9V7a3 3 0 0 1 6 0v2" /></svg>
-                                    app.perusahaan-anda.co.id
-                                </span>
-                            </div>
-
-                            <div class="grid grid-cols-1 xl:grid-cols-[124px_1fr]">
-                                <div class="hidden space-y-1 border-r border-white/10 p-3 xl:block">
-                                    @foreach (['Dashboard', 'Pesanan', 'Pelanggan', 'Inventori', 'Laporan'] as $menuItem)
-                                        <div @class(['rounded-lg px-2.5 py-2 text-[11px]', 'bg-white/10 font-semibold text-white' => $loop->first, 'text-white/40' => ! $loop->first])>{{ $menuItem }}</div>
-                                    @endforeach
-                                </div>
-                                <div class="p-4 sm:p-5">
-                                    <div class="flex items-center justify-between">
-                                        <div>
-                                            <p class="text-[11px] text-white/40">Ringkasan minggu ini</p>
-                                            <p class="font-display font-bold">Dashboard operasional</p>
-                                        </div>
-                                        <span class="rounded-full bg-teal-bright/15 px-2.5 py-0.5 text-[11px] font-medium text-teal-bright">Live</span>
-                                    </div>
-                                    <div class="mt-4 grid grid-cols-3 gap-2.5">
-                                        @foreach ([['Pesanan', '1.284', '+12%'], ['Diproses', '312', '+4%'], ['Selesai', '972', '+18%']] as [$label, $value, $delta])
-                                            <div class="rounded-xl border border-white/10 bg-white/[0.03] p-3">
-                                                <p class="text-[10px] text-white/45">{{ $label }}</p>
-                                                <p class="mt-0.5 font-display text-lg font-bold sm:text-xl">{{ $value }}</p>
-                                                <p class="text-[10px] font-medium text-teal-bright">{{ $delta }}</p>
-                                            </div>
-                                        @endforeach
-                                    </div>
-                                    <div class="mt-3 rounded-xl border border-white/10 bg-white/[0.03] p-3">
-                                        <svg viewBox="0 0 400 140" class="h-28 w-full sm:h-36" preserveAspectRatio="none" fill="none">
-                                            <defs>
-                                                <linearGradient id="chart-fill" x1="0" y1="0" x2="0" y2="1">
-                                                    <stop offset="0" stop-color="#5cc8c0" stop-opacity="0.35" />
-                                                    <stop offset="1" stop-color="#5cc8c0" stop-opacity="0" />
-                                                </linearGradient>
-                                            </defs>
-                                            @foreach ([35, 70, 105] as $gridLine)
-                                                <path d="M0 {{ $gridLine }}H400" stroke="white" stroke-opacity="0.06" />
-                                            @endforeach
-                                            <path d="M0 110 C40 100 60 80 100 86 S160 60 200 64 S260 30 300 40 S360 18 400 12 V140 H0Z" fill="url(#chart-fill)" />
-                                            <path d="M0 110 C40 100 60 80 100 86 S160 60 200 64 S260 30 300 40 S360 18 400 12" stroke="#5cc8c0" stroke-width="2.5" />
-                                            <path d="M0 122 C50 118 90 108 140 112 S220 96 270 98 S350 84 400 80" stroke="#f2b84b" stroke-width="2" stroke-dasharray="5 5" />
-                                        </svg>
-                                    </div>
-                                    <div class="mt-3 space-y-1.5">
-                                        @foreach (['Menunggu', 'Dikirim', 'Selesai'] as $status)
-                                            <div class="flex items-center gap-3 rounded-lg bg-white/[0.03] px-3 py-2">
-                                                <span class="size-5 rounded-full bg-white/10"></span>
-                                                <span class="h-1.5 flex-1 rounded bg-white/10"></span>
-                                                <span @class(['rounded-full px-2 py-0.5 text-[10px] font-medium', 'bg-amber/15 text-amber' => $status === 'Menunggu', 'bg-teal-bright/15 text-teal-bright' => $status !== 'Menunggu'])>{{ $status }}</span>
-                                            </div>
-                                        @endforeach
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        {{-- Ponsel --}}
-                        <div class="animate-float absolute -right-2 -bottom-16 hidden w-40 rounded-[1.9rem] border-[5px] border-navy-light bg-ink p-2.5 shadow-2xl shadow-black/60 sm:block xl:-right-8">
-                            <div class="mx-auto h-1 w-9 rounded-full bg-white/20"></div>
-                            <div class="mt-2.5 rounded-2xl bg-gradient-to-br from-teal to-teal-bright p-3">
-                                <p class="text-[10px] text-white/80">Poin Anda</p>
-                                <p class="font-display text-lg font-bold">2.450</p>
-                            </div>
-                            <div class="mt-2 space-y-1.5">
-                                @foreach (range(1, 3) as $i)
-                                    <div class="flex items-center gap-2 rounded-xl bg-white/5 p-2">
-                                        <span class="size-4 shrink-0 rounded-md bg-white/15"></span>
-                                        <span class="h-1.5 flex-1 rounded bg-white/15"></span>
-                                    </div>
-                                @endforeach
-                            </div>
-                        </div>
-
-                        {{-- Kartu ekstraksi AI --}}
-                        <div class="animate-float absolute -bottom-14 -left-2 hidden w-56 rounded-2xl border border-white/60 bg-white p-4 text-ink shadow-2xl shadow-black/40 [animation-delay:-3s] sm:block xl:-left-10">
-                            <div class="flex items-center justify-between">
-                                <p class="text-xs font-semibold">Ekstraksi invoice</p>
-                                <span class="rounded-full bg-teal-soft px-2 py-0.5 text-[10px] font-semibold text-teal">AI</span>
-                            </div>
-                            <dl class="mt-3 space-y-1.5 text-[11px]">
-                                @foreach (['No. invoice' => 'INV/0425', 'Vendor' => 'PT Contoh', 'Total' => 'Rp 12.500.000'] as $field => $value)
-                                    <div class="flex justify-between gap-2 border-b border-line pb-1.5 last:border-0">
-                                        <dt class="text-muted">{{ $field }}</dt>
-                                        <dd class="font-semibold">{{ $value }}</dd>
-                                    </div>
-                                @endforeach
-                            </dl>
-                        </div>
-                    </div>
+                    @include('landing.hero-mockup')
                 </div>
 
                 {{-- Marquee teknologi --}}
